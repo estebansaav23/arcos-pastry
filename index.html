@@ -23,15 +23,15 @@
   <!-- Top bar: name, tagline, and links -->
   <header class="site-header">
     <a class="brand" href="#top">Arcos Pastry</a>
-    <p class="tagline">Portuguese Bakery &amp; Café / Panadería y Café Portugués</p>
+    <p class="tagline" data-i18n="tagline">Portuguese Bakery &amp; Café</p>
 
-    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n="menuButton">
       Menu
     </button>
 
     <nav id="site-nav" class="nav">
-      <a href="#favourites">Favourites / Favoritos</a>
-      <a href="#visit">Visit / Visítanos</a>
+      <a href="#favourites" data-i18n="navFavourites">Favourites</a>
+      <a href="#visit" data-i18n="navVisit">Visit</a>
       <a class="nav-whatsapp" href="https://wa.me/12019977557" target="_blank" rel="noopener">WhatsApp</a>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
         <!-- Moon: shown in light mode, tap to go dark -->
@@ -51,11 +51,16 @@
           <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
         </svg>
       </button>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+        <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+      </div>
     </nav>
   </header>
 
   <main id="top">
-    <!-- Big photo, bakery name, and a short welcome in both languages -->
+    <!-- Big photo, bakery name, and a short welcome -->
     <section class="hero">
       <img
         src="https://images.unsplash.com/photo-1736981607609-47198378b462?auto=format&fit=crop&w=1600&q=80"
@@ -64,93 +69,66 @@
         height="1200">
       <div class="hero-text">
         <h1>Arcos Pastry</h1>
-        <div class="pair">
-          <p lang="en">Warm pastries and home-style plates, baked fresh every morning.</p>
-          <p lang="es">Pasteles calientes y platos caseros, horneados frescos cada mañana.</p>
-        </div>
+        <p data-i18n="heroText">Warm pastries and home-style plates, baked fresh every morning.</p>
       </div>
     </section>
-    <p class="photo-credit">Photo by David Magalhães on Unsplash</p>
+    <p class="photo-credit" data-i18n="photoCreditHero">Photo by David Magalhães on Unsplash</p>
 
     <section id="favourites" class="section">
-      <h2>Our favourites / Nuestros favoritos</h2>
+      <h2 data-i18n="favouritesTitle">Our favourites</h2>
 
       <ul class="menu">
         <li>
           <img class="fav-photo" src="https://moedevents.nl/wp-content/uploads/magdalena-raczka-mhhOBO9pfuE-unsplash-scaled.jpg" alt="Three pastel de nata, Portuguese custard tarts with caramelized tops, on a ceramic plate" width="800" height="600" loading="lazy">
           <h3>Pastel de nata</h3>
-          <div class="pair">
-            <p lang="en">A crisp tart shell filled with sweet egg custard and a toasted top.</p>
-            <p lang="es">Una tartaleta crujiente rellena de crema de huevo, con la superficie tostada.</p>
-          </div>
+          <p data-i18n="nataDesc">A crisp tart shell filled with sweet egg custard and a toasted top.</p>
         </li>
         <li>
           <img class="fav-photo" src="https://gastroportugal.com/wp-content/uploads/tosta-mista-800x530.jpg" alt="A toasted ham and cheese sandwich, cut in half, on a white plate" width="800" height="600" loading="lazy">
           <h3>Tosta mista</h3>
-          <div class="pair">
-            <p lang="en">Toasted bread with ham and melted cheese.</p>
-            <p lang="es">Pan tostado con jamón y queso fundido.</p>
-          </div>
+          <p data-i18n="tostaDesc">Toasted bread with ham and melted cheese.</p>
         </li>
         <li>
           <img class="fav-photo" src="https://iod.keplrstatic.com/api/x_0,y_206,w_864,h_864,c_crop/c_fill,dpr_auto,f_auto,q_70,w_750/mon_marche/Le_Bitoque_Portugais.png" alt="Bitoque: a steak topped with a fried egg, served with roasted potatoes" width="800" height="600" loading="lazy">
           <h3>Bitoque</h3>
-          <div class="pair">
-            <p lang="en">A small steak with a fried egg, rice, and fries.</p>
-            <p lang="es">Un filete pequeño con huevo frito, arroz y patatas fritas.</p>
-          </div>
+          <p data-i18n="bitoqueDesc">A small steak with a fried egg, rice, and fries.</p>
         </li>
         <li>
           <img class="fav-photo" src="https://gowhere.com.br/wp-content/uploads/2026/03/Bacalhau-com-Natas-1536x1018.jpg" alt="Bacalhau com natas: salt cod baked with potatoes in a creamy sauce, in a baking dish" width="800" height="600" loading="lazy">
           <h3>Bacalhau com natas</h3>
-          <div class="pair">
-            <p lang="en">Salt cod baked with potatoes in a creamy sauce.</p>
-            <p lang="es">Bacalao al horno con patatas en una salsa cremosa.</p>
-          </div>
+          <p data-i18n="bacalhauDesc">Salt cod baked with potatoes in a creamy sauce.</p>
         </li>
         <li>
           <img class="fav-photo" src="https://i.pinimg.com/originals/4c/bb/41/4cbb41f2a2c9347ddfc54a1f31a3f89a.jpg" alt="Golden fried rissóis de camarão, shrimp pastries, some cut open to show the filling" width="800" height="600" loading="lazy">
           <h3>Rissóis</h3>
-          <div class="pair">
-            <p lang="en">Golden fried pastries filled with shrimp.</p>
-            <p lang="es">Empanadillas doradas y fritas, rellenas de camarón.</p>
-          </div>
+          <p data-i18n="rissoisDesc">Golden fried pastries filled with shrimp.</p>
         </li>
         <li>
           <img class="fav-photo" src="https://cdn.concreteplayground.com/content/uploads/2022/05/pastries-croissants-tray-unsplash.jpg" alt="A tray of golden, flaky croissants and pastries" width="800" height="600" loading="lazy">
-          <h3>Portuguese croissants</h3>
-          <div class="pair">
-            <p lang="en">Flaky, lightly sweet croissants — perfect with coffee.</p>
-            <p lang="es">Cruasanes hojaldrados y ligeramente dulces, perfectos con café.</p>
-          </div>
+          <h3 data-i18n="croissantsName">Portuguese croissants</h3>
+          <p data-i18n="croissantsDesc">Flaky, lightly sweet croissants — perfect with coffee.</p>
         </li>
       </ul>
-      <p class="photo-credit">Food photos from Unsplash</p>
+      <p class="photo-credit" data-i18n="photoCreditFood">Food photos from Unsplash</p>
     </section>
 
     <section id="visit" class="section visit">
-      <h2>Visit us / Visítanos</h2>
-      <div class="pair">
-        <p lang="en">Come in and order at the counter. We are not taking online orders yet.</p>
-        <p lang="es">Pasa y pide en el mostrador. Todavía no tomamos pedidos por internet.</p>
-      </div>
+      <h2 data-i18n="visitTitle">Visit us</h2>
+      <p data-i18n="visitText">Come in and order at the counter. We are not taking online orders yet.</p>
 
       <ul class="details">
         <li>
-          <span>Address / Dirección</span>
+          <span data-i18n="labelAddress">Address</span>
           <a href="https://www.google.com/maps/search/?api=1&query=401+Kearny+Ave,+Kearny,+NJ" target="_blank" rel="noopener">
             401 Kearny Ave, Kearny, NJ
           </a>
         </li>
         <li>
-          <span>Hours / Horario</span>
-          <div class="pair">
-            <p lang="en">Open daily, 6:00 am to 9:00 pm</p>
-            <p lang="es">Abierto todos los días, de 6:00 am a 9:00 pm</p>
-          </div>
+          <span data-i18n="labelHours">Hours</span>
+          <p data-i18n="hoursValue">Open daily, 6:00 am to 9:00 pm</p>
         </li>
         <li>
-          <span>Phone / Teléfono</span>
+          <span data-i18n="labelPhone">Phone</span>
           <a href="tel:+12019977557">+1 201-997-7557</a>
         </li>
         <li>
@@ -160,8 +138,8 @@
       </ul>
 
       <!-- Opens WhatsApp chat with the bakery number -->
-      <a class="whatsapp" href="https://wa.me/12019977557" target="_blank" rel="noopener">
-        Chat on WhatsApp / Chatea por WhatsApp
+      <a class="whatsapp" href="https://wa.me/12019977557" target="_blank" rel="noopener" data-i18n="whatsappButton">
+        Chat on WhatsApp
       </a>
     </section>
   </main>
