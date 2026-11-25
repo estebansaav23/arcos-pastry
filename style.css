@@ -53,6 +53,14 @@ h1, h2, h3 {
   z-index: 2;
 }
 
+.header-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.75rem;
+  min-width: 0;
+}
+
 .brand {
   color: var(--cream);
   text-decoration: none;
@@ -63,12 +71,28 @@ h1, h2, h3 {
 
 .tagline {
   margin: 0;
-  flex: 1 1 12rem;
   font-size: 0.92rem;
 }
 
+/* Logo en medio del header: círculo blanco de 52px en el teléfono
+   y 64px en la computadora, sobre el fondo vino oscuro. */
+.header-logo-link {
+  display: flex;
+  flex: 0 0 auto;
+  margin-inline: auto;
+}
+
+.header-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
 .menu-button {
-  margin-left: auto;
+  margin-left: 0;
   border: 0;
   border-radius: 999px;
   padding: 0.45rem 0.9rem;
@@ -266,14 +290,27 @@ button:focus-visible {
     display: none;
   }
 
+  /* Izquierda y derecha ocupan lo mismo, así el logo
+     del medio queda centrado de verdad. */
+  .header-left,
+  .nav,
+  .nav.is-open {
+    flex: 1 1 0;
+  }
+
+  .header-logo {
+    width: 64px;
+    height: 64px;
+  }
+
   .nav,
   .nav.is-open {
     display: flex;
     flex-direction: row;
-    flex-basis: auto;
     align-items: center;
+    justify-content: flex-end;
     gap: 1rem;
-    margin-left: auto;
+    margin-left: 0;
   }
 
   .menu {
@@ -286,94 +323,5 @@ button:focus-visible {
   }
 }
 
-/* ---------- Dark mode ---------- */
-/* The toggle sets data-theme="dark" on <html>. These are the same
-   variables as :root, with darker values, so the whole site changes
-   without touching any other rule. */
-[data-theme="dark"] {
-  --cream: #211417;     /* page background */
-  --paper: #2e1b1f;     /* cards */
-  --wine: #e2a3ab;      /* headings and links on dark */
-  --wine-dark: #160708; /* header background */
-  --gold: #e3ab4e;
-  --blush: #4d2f35;     /* card borders */
-  --text: #f2e7dd;
-}
-
-/* The header text uses --cream, which is now dark, so set it light again. */
-[data-theme="dark"] .site-header,
-[data-theme="dark"] .brand,
-[data-theme="dark"] .nav a:not(.nav-whatsapp) {
-  color: #f3e6dc;
-}
-
-/* The hero text also uses --paper, which is now dark. */
-[data-theme="dark"] .hero-text,
-[data-theme="dark"] .hero-text p {
-  color: #fdf6ec;
-}
-
-[data-theme="dark"] .hero-text {
-  background: linear-gradient(transparent, rgba(18, 6, 9, 0.88) 45%);
-}
-
-/* Photo credits and footer are hardcoded mid-tones. */
-[data-theme="dark"] .photo-credit,
-[data-theme="dark"] .site-footer {
-  color: #b59a92;
-}
-
-/* The toggle button: round, gold outline, sun/moon icon. */
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 2px solid var(--gold);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--gold);
-  cursor: pointer;
-}
-
-.theme-toggle svg {
-  width: 1.3rem;
-  height: 1.3rem;
-}
-
-/* Moon in light mode (tap to go dark), sun in dark mode (tap to go light). */
-.theme-toggle .icon-sun {
-  display: none;
-}
-
-[data-theme="dark"] .theme-toggle .icon-sun {
-  display: block;
-}
-
-[data-theme="dark"] .theme-toggle .icon-moon {
-  display: none;
-}
-
-/* Language switcher: EN / ES / PT buttons in the header. */
-.lang-switch {
-  display: inline-flex;
-  gap: 0.25rem;
-}
-
-.lang-switch button {
-  border: 1px solid var(--gold);
-  border-radius: 999px;
-  padding: 0.3rem 0.6rem;
-  background: transparent;
-  color: var(--gold);
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.lang-switch button.active {
-  background: var(--gold);
-  color: var(--wine-dark);
-}
+/* Colores fijos: no hay modo oscuro. Los colores de :root
+   (crema, vino y dorado) son siempre los mismos. */

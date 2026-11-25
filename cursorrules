@@ -1,0 +1,52 @@
+# Arcos Pastry — Cursor rules
+# One plain text file. Put it in the Arcos-Pastry folder, next to
+# index.html, style.css and script.js, and commit it to GitHub.
+# No AI is needed to use it — Cursor reads it when its AI is back.
+
+## What this project is
+- A simple one-page website for Arcos Pastry, a Portuguese bakery and cafe in Kearny, NJ.
+- Address: 401 Kearny Ave, Kearny, NJ. Open daily, 6:00 am to 9:00 pm.
+- Phone: (201) 997-7557. Instagram: @arcospastry.
+- No online ordering or payments yet. Customers order at the counter or by WhatsApp.
+- Live site: https://estebansaav23.github.io/arcos-pastry/ (GitHub Pages, main branch).
+
+## How it is built
+- Four files: index.html, style.css, script.js, and arcos-logo.jpg (the bakery logo). Plain HTML, CSS and JavaScript.
+- The logo (arcos-logo.jpg) is in the middle of the header, in a .header-logo-link. It is a circle (border-radius 50%), 52px on phones and 64px on wider screens, white background on the dark wine header. There is no logo section in the page body.
+- The logo file must be in the same folder as index.html and committed to GitHub, or it will not show — index.html only links to "arcos-logo.jpg", it does not contain the image.
+- No frameworks, no build step, no new folders unless Esteban asks for one.
+- Keep it simple and mobile-first. Most bakery customers will visit on a phone.
+- Keep every change small: one feature at a time, then test it in Chrome and on the phone.
+
+## Language
+- The page shows one language at a time. English is the default text written in the HTML.
+- Spanish and Portuguese live in the translations list in script.js, keyed by data-i18n.
+- The page picks the language automatically from the visitor's browser/device language (navigator.language). There are no language buttons. If the browser language is Spanish or Portuguese, it shows that language; otherwise it stays in English.
+- Every visible text has a data-i18n key. When you add new text, add it in all three languages.
+- Explain code and changes in plain, simple English. Esteban is learning and starting from zero.
+
+## Colours — always use these variables, never new hex codes
+- --cream: #fbf3e4 (page background)
+- --paper: #fffaf3 (cards)
+- --wine: #722f37 (burgundy headings and links)
+- --wine-dark: #3f1218 (header background)
+- --gold: #d9a441
+- --blush: #f3d9d2 (card borders)
+- --text: #3a2320
+- Header WhatsApp button: WhatsApp green background with white text, so it stays readable.
+
+## Colours are fixed — no dark mode
+- There is no dark mode and no theme toggle. Do not add one back.
+- The colours in :root (cream, wine, gold) are always the same, for every visitor.
+- script.js clears any old "arcos-theme" saved choice, so a returning visitor also sees the fixed colours.
+
+## Photos — be careful here
+- Only the hero photo at the top is a real Unsplash photo (by David Magalhães).
+- The six "Our favourites" photos are hotlinked from other websites, not Unsplash.
+- Do NOT say the six are from Unsplash, and do NOT add new hotlinked photos.
+- When replacing a photo, use a real Unsplash photo or a real photo from the bakery, and fix the credit line to match.
+
+## Files and Git
+- Line endings are LF. A .gitattributes file with "* text=auto eol=lf" keeps them that way.
+- Do not change file names or move files. Do not add tracking, analytics or extra scripts.
+- Suggest a short commit message for each change, for example "Move logo to header".

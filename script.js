@@ -21,14 +21,16 @@ links.forEach(function (link) {
 // Keep the year in the footer up to date.
 document.querySelector("#year").textContent = new Date().getFullYear();
 
-// Dark mode toggle: the button flips data-theme on <html> between
-// "light" and "dark", and the choice is saved so it stays after reload.
-const themeToggle = document.querySelector("#theme-toggle");
+// No hay modo oscuro: los colores son fijos (crema, vino y dorado).
+// Se borra cualquier elección vieja de modo oscuro, por si alguien
+// la tenía guardada en este navegador.
+localStorage.removeItem("arcos-theme");
 
 // Languages: English is the default text written in the HTML.
 // Spanish and Portuguese live in this list. The page switches to them
-// automatically from the visitor's browser language, or when the
-// visitor taps EN, ES or PT in the header.
+// automatically from the visitor's browser language. There are no
+// language buttons — if the browser language is not Spanish or
+// Portuguese, the page stays in English.
 const translations = {
   en: {
     tagline: "Portuguese Bakery & Café",
@@ -52,9 +54,7 @@ const translations = {
     labelHours: "Hours",
     hoursValue: "Open daily, 6:00 am to 9:00 pm",
     labelPhone: "Phone",
-    whatsappButton: "Chat on WhatsApp",
-    themeToDark: "Switch to dark mode",
-    themeToLight: "Switch to light mode"
+    whatsappButton: "Chat on WhatsApp"
   },
   es: {
     tagline: "Panadería y Café Portugués",
@@ -78,9 +78,7 @@ const translations = {
     labelHours: "Horario",
     hoursValue: "Abierto todos los días, de 6:00 am a 9:00 pm",
     labelPhone: "Teléfono",
-    whatsappButton: "Chatea por WhatsApp",
-    themeToDark: "Cambiar a modo oscuro",
-    themeToLight: "Cambiar a modo claro"
+    whatsappButton: "Chatea por WhatsApp"
   },
   pt: {
     tagline: "Padaria e Café Português",
@@ -104,34 +102,15 @@ const translations = {
     labelHours: "Horário",
     hoursValue: "Aberto todos os dias, das 6:00 am às 9:00 pm",
     labelPhone: "Telefone",
-    whatsappButton: "Fale connosco no WhatsApp",
-    themeToDark: "Mudar para o modo escuro",
-    themeToLight: "Mudar para o modo claro"
+    whatsappButton: "Fale connosco no WhatsApp"
   }
 };
 
 let currentLang = "en";
 
-function updateThemeButton() {
-  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-  themeToggle.setAttribute("aria-pressed", String(isDark));
-  themeToggle.setAttribute(
-    "aria-label",
-    isDark ? translations[currentLang].themeToLight : translations[currentLang].themeToDark
-  );
-}
-
-themeToggle.addEventListener("click", function () {
-  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-  const nextTheme = isDark ? "light" : "dark";
-  document.documentElement.setAttribute("data-theme", nextTheme);
-  localStorage.setItem("arcos-theme", nextTheme);
-  updateThemeButton();
-});
-
 // Switch every text on the page to the given language ("en", "es" or "pt").
 // Each text has a data-i18n key in the HTML, and the translation lives
-// in the list above. The choice is saved, like the dark mode choice.
+// in the list above.
 function applyLanguage(lang) {
   const dict = translations[lang] || translations.en;
   currentLang = translations[lang] ? lang : "en";
@@ -142,25 +121,14 @@ function applyLanguage(lang) {
     }
   });
   document.documentElement.lang = currentLang;
-  document.querySelectorAll(".lang-switch button").forEach(function (btn) {
-    const active = btn.getAttribute("data-lang") === currentLang;
-    btn.classList.toggle("active", active);
-    btn.setAttribute("aria-pressed", String(active));
-  });
-  localStorage.setItem("arcos-lang", currentLang);
-  updateThemeButton();
 }
 
-// Language buttons in the header.
-document.querySelectorAll(".lang-switch button").forEach(function (btn) {
-  btn.addEventListener("click", function () {
-    applyLanguage(btn.getAttribute("data-lang"));
-  });
-});
-
-// Pick the language: a saved choice first, then the visitor's
-// browser/device language (navigator.language), otherwise English.
-const savedLang = localStorage.getItem("arcos-lang");
+// Pick the language automatically from the visitor's browser/device
+// language (navigator.language). Spanish ("es") or Portuguese ("pt")
+// switches the page to that language; anything else stays in English.
+// Also clear any old saved choice from when there were EN / ES / PT
+// buttons, so the browser language always wins now.
+localStorage.removeItem("arcos-lang");
 const browserLang = (navigator.language || "en").slice(0, 2);
-const startLang = savedLang || (translations[browserLang] ? browserLang : "en");
+const startLang = translations[browserLang] ? browserLang : "en";
 applyLanguage(startLang);
