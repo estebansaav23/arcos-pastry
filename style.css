@@ -209,6 +209,14 @@ h1, h2, h3 {
   margin: 0;
 }
 
+/* Price under each dish: bold, in wine red, same in every language */
+.menu .price {
+  margin-top: 0.5rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--wine);
+}
+
 /* Photos in the favourites list */
 .menu img {
   width: 100%;

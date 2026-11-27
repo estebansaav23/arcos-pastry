@@ -11,7 +11,7 @@
 - Live site: https://estebansaav23.github.io/arcos-pastry/ (GitHub Pages, main branch).
 
 ## How it is built
-- Four files: index.html, style.css, script.js, and arcos-logo.jpg (the bakery logo). Plain HTML, CSS and JavaScript.
+- Files: index.html, style.css, script.js, arcos-logo.jpg (the bakery logo), and the seven favourites photos listed under Photos. Plain HTML, CSS and JavaScript.
 - The logo (arcos-logo.jpg) is in the middle of the header, in a .header-logo-link. It is a circle (border-radius 50%), 52px on phones and 64px on wider screens, white background on the dark wine header. There is no logo section in the page body.
 - The logo file must be in the same folder as index.html and committed to GitHub, or it will not show — index.html only links to "arcos-logo.jpg", it does not contain the image.
 - No frameworks, no build step, no new folders unless Esteban asks for one.
@@ -42,9 +42,10 @@
 
 ## Photos — be careful here
 - Only the hero photo at the top is a real Unsplash photo (by David Magalhães).
-- The six "Our favourites" photos are hotlinked from other websites, not Unsplash.
-- Do NOT say the six are from Unsplash, and do NOT add new hotlinked photos.
-- When replacing a photo, use a real Unsplash photo or a real photo from the bakery, and fix the credit line to match.
+- The seven "Our favourites" photos are real photos from the bakery (sent by Esteban's cousin, Nov 27, 2026), saved as local files in this folder: omelette.jpg, bitoque.jpg, bacalhau-com-natas.jpg, picanha.jpg, fish-filets.jpg, arroz-de-lulas-com-camarao.jpg, picadinho-com-camarao.jpg. No hotlinks.
+- The credit line under the favourites is "Photos from Arcos Pastry", not Unsplash. Do NOT say these seven are from Unsplash.
+- Do NOT add new hotlinked photos. Every photo file must be in the same folder as index.html and committed to GitHub, or it will not show — index.html only links to the file name, it does not contain the image.
+- Prices are shown under each dish, in plain text in index.html (not translated, same in every language): Omelette $11.25, Bitoque $26.25, Bacalhau com natas $24.37, Picanha $27.50, Fish Filets com Salada Rusa $24.37, Arroz de Lulas com Camarão $20.50, Picadinho com Camarão $22.50.
 
 ## Files and Git
 - Line endings are LF. A .gitattributes file with "* text=auto eol=lf" keeps them that way.
