@@ -12,7 +12,7 @@
 
 ## How it is built
 - Files: index.html, style.css, script.js, arcos-logo.jpg (the bakery logo), and the seven favourites photos listed under Photos. Plain HTML, CSS and JavaScript.
-- The logo (arcos-logo.jpg) is in the middle of the header, in a .header-logo-link. It is a circle (border-radius 50%), 52px on phones and 64px on wider screens, white background on the dark wine header. There is no logo section in the page body.
+- v10 (Nov 27, 2026): restyled after Angelina Bakery's light, airy style — inspiration only, no text, logo or images copied from them. Floating white pill header (sticky, rounded, soft shadow) with the logo on the left, 44px on phones and 48px on wider screens. Headings are Plus Jakarta Sans (bold, tight), body is Source Sans 3. Page background is white, with a pale cream band for the Visit section. Favourites have no card frames — large rounded-corner photos (20px radius), name and price on one row underneath. Menu is 3 columns on desktop, 2 on tablet, 1 on phones. Visit is a split: text on the left, details card on the right. Footer is tall, solid dark wine. Primary buttons are solid gold with dark wine text and a 12px radius; the secondary button is a white outlined pill. The logo (arcos-logo.jpg) is on the left of the header, in a .header-logo-link. It is a circle (border-radius 50%). There is no logo section in the page body.
 - The logo file must be in the same folder as index.html and committed to GitHub, or it will not show — index.html only links to "arcos-logo.jpg", it does not contain the image.
 - No frameworks, no build step, no new folders unless Esteban asks for one.
 - Keep it simple and mobile-first. Most bakery customers will visit on a phone.
@@ -26,14 +26,15 @@
 - Explain code and changes in plain, simple English. Esteban is learning and starting from zero.
 
 ## Colours — always use these variables, never new hex codes
-- --cream: #fbf3e4 (page background)
-- --paper: #fffaf3 (cards)
+- --cream: #fbf3e4 (Visit band background)
+- --paper: #fffaf3
+- --white: #ffffff (page background)
 - --wine: #722f37 (burgundy headings and links)
-- --wine-dark: #3f1218 (header background)
-- --gold: #d9a441
-- --blush: #f3d9d2 (card borders)
+- --wine-dark: #3f1218 (footer background)
+- --gold: #d9a441 (primary buttons)
+- --blush: #f3d9d2
 - --text: #3a2320
-- Header WhatsApp button: WhatsApp green background with white text, so it stays readable.
+- Primary buttons (including WhatsApp): solid gold background with dark wine text. Do not use WhatsApp green.
 
 ## Colours are fixed — no dark mode
 - There is no dark mode and no theme toggle. Do not add one back.

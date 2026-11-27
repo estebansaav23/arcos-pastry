@@ -7,20 +7,19 @@
   <meta name="description" content="Arcos Pastry is a Portuguese bakery and café at 401 Kearny Ave, Kearny, NJ. Open daily 6:00 am to 9:00 pm.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Top bar: name and tagline on the left, logo in the middle, links on the right -->
+  <!-- Floating pill header: logo and name on the left, links on the right -->
   <header class="site-header">
     <div class="header-left">
+      <a class="header-logo-link" href="#top" aria-label="Arcos Pastry — home">
+        <img class="header-logo" src="arcos-logo.jpg" alt="Arcos Pastry &amp; Deli logo — est. 1998, 201-997-7557" width="501" height="501">
+      </a>
       <a class="brand" href="#top">Arcos Pastry</a>
       <p class="tagline" data-i18n="tagline">Portuguese Bakery &amp; Café</p>
     </div>
-
-    <a class="header-logo-link" href="#top" aria-label="Arcos Pastry — home">
-      <img class="header-logo" src="arcos-logo.jpg" alt="Arcos Pastry &amp; Deli logo — est. 1998, 201-997-7557" width="501" height="501">
-    </a>
 
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n="menuButton">
       Menu
@@ -34,7 +33,7 @@
   </header>
 
   <main id="top">
-    <!-- Big photo, bakery name, and a short welcome -->
+    <!-- Full-bleed hero photo, text anchored bottom-left -->
     <section class="hero">
       <img
         src="https://images.unsplash.com/photo-1736981607609-47198378b462?auto=format&fit=crop&w=1600&q=80"
@@ -42,96 +41,137 @@
         width="1600"
         height="1200">
       <div class="hero-text">
+        <p class="hero-eyebrow" data-i18n="heroEyebrow">Portuguese Bakery &amp; Café · Est. 1998</p>
         <h1>Arcos Pastry</h1>
         <p data-i18n="heroText">Warm pastries and home-style plates, baked fresh every morning.</p>
+        <a class="button-primary" href="https://wa.me/12019977557" target="_blank" rel="noopener" data-i18n="whatsappButton">
+          Chat on WhatsApp
+        </a>
       </div>
     </section>
     <p class="photo-credit" data-i18n="photoCreditHero">Photo by David Magalhães on Unsplash</p>
 
     <section id="favourites" class="section">
-      <h2 data-i18n="favouritesTitle">Our favourites</h2>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-i18n="favouritesEyebrow">Our menu</p>
+          <h2 data-i18n="favouritesTitle">Our favourites</h2>
+        </div>
+        <a class="button-outline" href="https://wa.me/12019977557" target="_blank" rel="noopener" data-i18n="orderLink">
+          Order on WhatsApp
+        </a>
+      </div>
 
       <ul class="menu">
         <li>
           <img class="fav-photo" src="omelette.jpg" alt="A golden ham omelette with peppers and onion on a white plate" width="1650" height="2188" loading="lazy">
-          <h3>Omelette</h3>
+          <div class="dish-head">
+            <h3>Omelette</h3>
+            <p class="price">$11.25</p>
+          </div>
           <p data-i18n="omeletteDesc">A golden omelette with ham, peppers, and onion.</p>
-          <p class="price">$11.25</p>
         </li>
         <li>
           <img class="fav-photo" src="bitoque.jpg" alt="Bitoque: a steak topped with a fried egg, served with rice in a clay dish" width="1650" height="2188" loading="lazy">
-          <h3>Bitoque</h3>
+          <div class="dish-head">
+            <h3>Bitoque</h3>
+            <p class="price">$26.25</p>
+          </div>
           <p data-i18n="bitoqueDesc">A small steak with a fried egg, rice, and fries.</p>
-          <p class="price">$26.25</p>
         </li>
         <li>
           <img class="fav-photo" src="bacalhau-com-natas.jpg" alt="Bacalhau com natas: salt cod baked with cheese on top, served with lettuce and olives" width="1650" height="2188" loading="lazy">
-          <h3>Bacalhau com natas</h3>
+          <div class="dish-head">
+            <h3>Bacalhau com natas</h3>
+            <p class="price">$24.37</p>
+          </div>
           <p data-i18n="bacalhauDesc">Salt cod baked with potatoes in a creamy sauce.</p>
-          <p class="price">$24.37</p>
         </li>
         <li>
           <img class="fav-photo" src="picanha.jpg" alt="Picanha: grilled picanha with rice, fries, and black beans" width="1650" height="2188" loading="lazy">
-          <h3>Picanha</h3>
+          <div class="dish-head">
+            <h3>Picanha</h3>
+            <p class="price">$27.50</p>
+          </div>
           <p data-i18n="picanhaDesc">Grilled picanha with rice, fries, and black beans.</p>
-          <p class="price">$27.50</p>
         </li>
         <li>
           <img class="fav-photo" src="fish-filets.jpg" alt="Fish filets: fried fish with lemon slices and Russian salad" width="1650" height="2188" loading="lazy">
-          <h3>Fish Filets com Salada Rusa</h3>
+          <div class="dish-head">
+            <h3>Fish Filets com Salada Rusa</h3>
+            <p class="price">$24.37</p>
+          </div>
           <p data-i18n="fishDesc">Fried fish filets with lemon and Russian salad.</p>
-          <p class="price">$24.37</p>
         </li>
         <li>
           <img class="fav-photo" src="arroz-de-lulas-com-camarao.jpg" alt="Arroz de lulas com camarão: seafood rice with shrimp, squid, and peas" width="1650" height="2188" loading="lazy">
-          <h3>Arroz de Lulas com Camarão</h3>
+          <div class="dish-head">
+            <h3>Arroz de Lulas com Camarão</h3>
+            <p class="price">$20.50</p>
+          </div>
           <p data-i18n="arrozDesc">Seafood rice with shrimp, squid, and peas in a rich tomato sauce.</p>
-          <p class="price">$20.50</p>
         </li>
         <li>
           <img class="fav-photo" src="picadinho-com-camarao.jpg" alt="Picadinho com camarão: chicken and shrimp with potatoes and parsley" width="2188" height="1650" loading="lazy">
-          <h3>Picadinho com Camarão</h3>
+          <div class="dish-head">
+            <h3>Picadinho com Camarão</h3>
+            <p class="price">$22.50</p>
+          </div>
           <p data-i18n="picadinhoDesc">Chicken and shrimp with potatoes, parsley, and olives.</p>
-          <p class="price">$22.50</p>
         </li>
       </ul>
       <p class="photo-credit" data-i18n="photoCreditFood">Photos from Arcos Pastry</p>
     </section>
 
-    <section id="visit" class="section visit">
-      <h2 data-i18n="visitTitle">Visit us</h2>
-      <p data-i18n="visitText">Come in and order at the counter. We are not taking online orders yet.</p>
-
-      <ul class="details">
-        <li>
-          <span data-i18n="labelAddress">Address</span>
-          <a href="https://www.google.com/maps/search/?api=1&query=401+Kearny+Ave,+Kearny,+NJ" target="_blank" rel="noopener">
-            401 Kearny Ave, Kearny, NJ
+    <!-- Visit: pale cream band, text on the left, details card on the right -->
+    <section id="visit" class="visit-band">
+      <div class="visit-inner">
+        <div class="visit-text">
+          <h2 data-i18n="visitTitle">Visit us</h2>
+          <p data-i18n="visitText">Come in and order at the counter. We are not taking online orders yet.</p>
+          <a class="button-primary" href="https://wa.me/12019977557" target="_blank" rel="noopener" data-i18n="whatsappButton">
+            Chat on WhatsApp
           </a>
-        </li>
-        <li>
-          <span data-i18n="labelHours">Hours</span>
-          <p data-i18n="hoursValue">Open daily, 6:00 am to 9:00 pm</p>
-        </li>
-        <li>
-          <span data-i18n="labelPhone">Phone</span>
-          <a href="tel:+12019977557">+1 201-997-7557</a>
-        </li>
-        <li>
-          <span>Instagram</span>
-          <a href="https://www.instagram.com/arcospastry/" target="_blank" rel="noopener">@arcospastry</a>
-        </li>
-      </ul>
+        </div>
 
-      <!-- Opens WhatsApp chat with the bakery number -->
-      <a class="whatsapp" href="https://wa.me/12019977557" target="_blank" rel="noopener" data-i18n="whatsappButton">
-        Chat on WhatsApp
-      </a>
+        <ul class="details">
+          <li>
+            <span data-i18n="labelAddress">Address</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=401+Kearny+Ave,+Kearny,+NJ" target="_blank" rel="noopener">
+              401 Kearny Ave, Kearny, NJ
+            </a>
+          </li>
+          <li>
+            <span data-i18n="labelHours">Hours</span>
+            <p data-i18n="hoursValue">Open daily, 6:00 am to 9:00 pm</p>
+          </li>
+          <li>
+            <span data-i18n="labelPhone">Phone</span>
+            <a href="tel:+12019977557">+1 201-997-7557</a>
+          </li>
+          <li>
+            <span>Instagram</span>
+            <a href="https://www.instagram.com/arcospastry/" target="_blank" rel="noopener">@arcospastry</a>
+          </li>
+        </ul>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>© <span id="year">2026</span> Arcos Pastry · Kearny, NJ</p>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p class="footer-name">Arcos Pastry</p>
+        <p class="footer-tagline" data-i18n="tagline">Portuguese Bakery &amp; Café</p>
+      </div>
+      <nav class="footer-nav">
+        <a href="#favourites" data-i18n="navFavourites">Favourites</a>
+        <a href="#visit" data-i18n="navVisit">Visit</a>
+        <a href="https://www.instagram.com/arcospastry/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://wa.me/12019977557" target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
+    </div>
+    <p class="footer-copy">© <span id="year">2026</span> Arcos Pastry · Kearny, NJ</p>
   </footer>
 
   <script src="script.js"></script>
