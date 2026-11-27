@@ -43,6 +43,8 @@
 ## Photos — be careful here
 - Only the hero photo at the top is a real Unsplash photo (by David Magalhães).
 - The seven "Our favourites" photos are real photos from the bakery (sent by Esteban's cousin, Nov 27, 2026), saved as local files in this folder: omelette.jpg, bitoque.jpg, bacalhau-com-natas.jpg, picanha.jpg, fish-filets.jpg, arroz-de-lulas-com-camarao.jpg, picadinho-com-camarao.jpg. No hotlinks.
+- Nov 27, 2026: the seven photos were AI-edited to a clean white background (same dishes, plates, angle and colours — only the kitchen background was replaced). The originals are kept in workspace/product-shots/arcos-white-bg/.
+- Nov 27, 2026 (v8/v9): the site first used object-fit: cover at 220px, which cropped the tall photos. v8 padded the photos with 20% white on each side and used contain at 320px — Esteban said the dish was too small. v9 is the middle ground: 10% white padding on each side and contain at 360px on a white background, so the whole dish shows but bigger. Do not change it back to object-fit: cover.
 - The credit line under the favourites is "Photos from Arcos Pastry", not Unsplash. Do NOT say these seven are from Unsplash.
 - Do NOT add new hotlinked photos. Every photo file must be in the same folder as index.html and committed to GitHub, or it will not show — index.html only links to the file name, it does not contain the image.
 - Prices are shown under each dish, in plain text in index.html (not translated, same in every language): Omelette $11.25, Bitoque $26.25, Bacalhau com natas $24.37, Picanha $27.50, Fish Filets com Salada Rusa $24.37, Arroz de Lulas com Camarão $20.50, Picadinho com Camarão $22.50.

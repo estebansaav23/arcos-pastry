@@ -217,11 +217,14 @@ h1, h2, h3 {
   color: var(--wine);
 }
 
-/* Photos in the favourites list */
+/* Photos in the favourites list: show the whole dish, never crop it.
+   "contain" fits the full photo inside the box (white sides fill the
+   rest) instead of "cover", which zooms in and cuts the edges. */
 .menu img {
   width: 100%;
-  height: 220px;
-  object-fit: cover;
+  height: 360px;
+  object-fit: contain;
+  background: #ffffff;
   border-radius: 12px;
   display: block;
   margin-bottom: 12px;
