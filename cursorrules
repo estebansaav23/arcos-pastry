@@ -7,7 +7,7 @@
 - A simple one-page website for Arcos Pastry, a Portuguese bakery and cafe in Kearny, NJ.
 - Address: 401 Kearny Ave, Kearny, NJ. Open daily, 6:00 am to 9:00 pm.
 - Phone: (201) 997-7557. Instagram: @arcospastry.
-- No online ordering or payments yet. Customers order at the counter or by WhatsApp.
+- No online ordering or payments on the site itself. Customers order at the counter, or for delivery on Uber Eats and DoorDash. The bakery uses Square for its whole system. They do NOT take orders on WhatsApp.
 - Live site: https://estebansaav23.github.io/arcos-pastry/ (GitHub Pages, main branch).
 
 ## How it is built
@@ -34,7 +34,7 @@
 - --gold: #d9a441 (primary buttons)
 - --blush: #f3d9d2
 - --text: #3a2320
-- Primary buttons (including WhatsApp): solid gold background with dark wine text. Do not use WhatsApp green.
+- Primary buttons (including Uber Eats): solid gold background with dark wine text. Do not use WhatsApp green. There is no WhatsApp order button anywhere on the site.
 
 ## Colours are fixed — no dark mode
 - There is no dark mode and no theme toggle. Do not add one back.
@@ -54,3 +54,12 @@
 - Line endings are LF. A .gitattributes file with "* text=auto eol=lf" keeps them that way.
 - Do not change file names or move files. Do not add tracking, analytics or extra scripts.
 - Suggest a short commit message for each change, for example "Move logo to header".
+
+## Ordering — v11 (Nov 28, 2026)
+- Ordering buttons link to the real delivery pages, verified Nov 28, 2026:
+  - Uber Eats: https://www.ubereats.com/store/arcos-pastry/ovrvErNKUwyt6yHFctlapg?diningMode=DELIVERY&sc=SEARCH_SUGGESTION
+  - DoorDash: https://www.doordash.com/store/arcos-pastry-kearny-36532039/
+- The buttons appear in three places, all with the same two links: the hero, the Favourites section head, and the Visit section. The header has a gold "Order" pill that scrolls to the Visit section.
+- The phone number (+1 201-997-7557) stays in the Visit details card as a tel: link. Do not remove it.
+- The Square online ordering link is not known yet — add it only when Esteban's cousin provides it.
+- Translation keys added in v11: navOrder, uberEatsButton, doorDashButton. Keys removed: orderLink, whatsappButton.

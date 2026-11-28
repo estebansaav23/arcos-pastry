@@ -132,7 +132,7 @@ h1, h2, h3 {
   font-weight: 600;
 }
 
-.nav a.nav-whatsapp {
+.nav a.nav-order {
   color: var(--wine-dark);
   background: var(--gold);
   border-radius: 999px;
@@ -155,6 +155,22 @@ h1, h2, h3 {
   font-weight: 800;
 }
 
+.order-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.order-links .button-primary,
+.order-links .button-outline {
+  margin-top: 0;
+}
+
+.hero-text .order-links {
+  margin-top: 1.4rem;
+}
+
 .button-outline {
   display: inline-block;
   padding: 0.65rem 1.25rem;
@@ -167,9 +183,15 @@ h1, h2, h3 {
   white-space: nowrap;
 }
 
+.button-outline-light {
+  border-color: var(--white);
+  color: var(--white);
+  background: transparent;
+}
+
 .button-primary:hover,
 .button-outline:hover,
-.nav a.nav-whatsapp:hover,
+.nav a.nav-order:hover,
 .menu-button:hover {
   filter: brightness(1.05);
 }
